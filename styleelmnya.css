@@ -1,0 +1,427 @@
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #0b0b0b;
+    color: #ffffff;
+    margin: 0;
+    padding: 10px 10px 90px 10px;
+}
+.menu-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #121212;
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid #ff9f1c;
+}
+.menu-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #ff9f1c;
+}
+.logo-wrapper {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ff9f1c;
+    background-color: #fff;
+}
+.restaurant-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.restaurant-name {
+    color: #ff9f1c;
+    font-size: 2.2rem;
+    margin: 5px 0;
+}
+.restaurant-subtitle {
+    color: #a0a0a0;
+    font-size: 1rem;
+    margin: 0;
+}
+/* تنسيق وعاء الوجبة ليجعل كل محتوياته تدور حول منتصف الصفحة عمودياً */
+.menu-item {
+    background-color: #1a1a1a;
+    padding: 20px 15px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column; /* ترتيب العناصر رأسياً (العنوان فوق والأزرار تحت) */
+    align-items: center;    /* توسيط العنوان والأزرار أفقياً في منتصف الصفحة تماماً */
+    gap: 15px;             /* مسافة عمودية متناسقة بين العنوان ومجموعة الأزرار */
+    border: 1px solid #222;
+    text-align: center;     /* توجيه كافة النصوص للمركز */
+}
+
+/* تنسيق عنوان الوجبة */
+.item-title {
+    font-weight: bold;
+    font-size: 1.15rem;
+    color: #fff;
+    width: 100%;
+    display: block;
+}
+
+/* تنسيق حاوية الأزرار لتلتف بشكل متناسق في المنتصف أسفل الكلمة */
+.item-actions {
+    display: flex;
+    justify-content: center; /* توسيط مجموعة الأزرار داخل الصفحة */
+    align-items: center;
+    gap: 10px;               /* مسافة أفقية ثابتة بين الأزرار الثلاثة */
+    flex-wrap: wrap;         /* يسمح بنزول الأزرار لسطر جديد بشكل منظم على الشاشات الصغيرة جداً */
+    width: 100%;
+    max-width: 400px;        /* الحفاظ على أبعاد الأزرار ملمومة في المنتصف */
+}
+
+/* ضبط أبعاد الأزرار الثلاثة لتظهر بأحجام متطابقة تماماً ومتوازية */
+.add-btn {
+    flex: 1;
+    min-width: 90px;         /* حد أدنى لعرض الزر ليحافظ على شكل الكلمة بداخلها */
+    border: none;
+    padding: 10px 8px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    color: #ffffff;
+}
+
+
+/* 1. تلوين زر الحجم الصغير (ذهبي مائل للأصفر) */
+.btn-small {
+    background-color: #ffca3a;
+    color: #000000; /* الخط أسود هنا فقط لأن الأصفر فاتح جداً */
+}
+.btn-small:hover {
+    background-color: #e5b533;
+}
+
+/* 2. تلوين زر الحجم الوسط (البرتقالي المعتمد للموقع) */
+.btn-medium {
+    background-color: #ff9f1c;
+}
+.btn-medium:hover {
+    background-color: #e68a12;
+}
+
+/* 3. تلوين زر الحجم الكبير (الأحمر الجذاب) */
+.btn-large {
+    background-color: #ff595e;
+}
+.btn-large:hover {
+    background-color: #e64d52;
+}
+
+/* تأثير ارتدادي تفاعلي ممتع عند قيام العميل بالضغط على أي زر */
+.add-btn:active {
+    transform: scale(0.95);
+}
+
+
+.add-btn:active {
+    transform: scale(0.95);
+}
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 65px;
+    background-color: #181818;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 2px solid #ff9f1c;
+    z-index: 1000;
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #888;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    position: relative;
+    width: 33%;
+}
+.nav-item i { font-size: 1.4rem; margin-bottom: 3px; }
+.nav-item.active, .nav-item:hover { color: #ff9f1c; }
+.badge {
+    position: absolute;
+    top: -5px; right: 38%;
+    background-color: #ff595e;
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 7px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* 🛠️ تم تعديل السلة هنا لتصبح مدمجة ثابتة في الأعلى بشكل ممتاز وفوري */
+.cart-modal {
+    position: relative;
+    top: auto; left: auto; right: auto; bottom: auto;
+    background-color: transparent;
+    display: block !important; /* ظاهرة دائماً في الهيكل العلوي للموقع */
+    z-index: 10;
+    width: 100%;
+    margin-bottom: 25px;
+}
+.modal-content {
+    background-color: #1a1a1a;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 24px;
+    padding: 20px;
+    border: 1px solid #ff9f1c;
+    box-sizing: border-box;
+    max-height: none;
+    overflow-y: visible;
+}
+
+.close-modal {
+    display: none; /* إخفاء زر الإكس القديم بما أن السلة ثابتة بالأعلى */
+}
+.cart-item-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #222;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+.item-cost { color: #ffca3a; font-size: 0.9rem; }
+.remove-item-btn {
+    background: none; border: none;
+    color: #ff595e; font-size: 1.1rem;
+    cursor: pointer;
+}
+.customer-form {
+    margin-top: 20px;
+    background-color: #222;
+    padding: 15px;
+    border-radius: 12px;
+    border-right: 4px solid #ff9f1c;
+}
+.customer-form h3 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: #ff9f1c;
+}
+.customer-form input, .customer-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background-color: #111;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    box-sizing: border-box;
+}
+.customer-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+.empty-msg { text-align: center; color: #666; padding: 20px 0; }
+.cart-summary {
+    margin-top: 20px;
+    border-top: 1px dashed #333;
+    padding-top: 15px;
+}
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+.checkout-btn {
+    background-color: #25D366;
+    color: white;
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* تصميم زر السلة العائم المتحرك تفاعلياً */
+.floating-cart-btn {
+    position: fixed;
+    bottom: 85px; 
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #ff9f1c; 
+    color: #000000;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4);
+    cursor: pointer;
+    z-index: 1500; 
+    transition: transform 0.2s ease-in-out;
+    animation: floatingPulse 2s infinite;
+}
+.floating-cart-btn i {
+    font-size: 1.6rem;
+}
+@keyframes floatingPulse {
+    0% { transform: scale(1); box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 4px 25px rgba(255, 159, 28, 0.7); }
+    100% { transform: scale(1); box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4); }
+}
+.floating-cart-btn .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background-color: #ff595e;
+    color: white;
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 50%;
+    font-weight: bold;
+    border: 2px solid #1a1a1a;
+}
+.cart-pop-animation {
+    animation: popBounce 0.4s ease-in-out !important;
+}
+@keyframes popBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); background-color: #ff595e; color: #fff; }
+    100% { transform: scale(1); }
+}
+
+/* تنسيق جعل عنوان القسم في المنتصف تماماً */
+.section-header {
+    text-align: center; /* توجيه النص للمنتصف */
+    width: 100%;
+    margin-bottom: 20px; /* مسافة تحت العنوان قبل وجبة البانيه */
+    padding-bottom: 10px;
+}
+
+/* لمسة جمالية لتكبير حجم عنوان القسم وتمييزه باللون البرتقالي المعتمد في هويتك */
+.section-header .item-title {
+    font-size: 1.5rem; /* تكبير الخط ليظهر كعنوان رئيسي للقسم */
+    color: #ff9f1c; /* اللون البرتقالي المميز لموقعك */
+    font-weight: calc(bold + 100);
+    display: inline-block;
+    border-bottom: 2px dashed #ff9f1c; /* خط متقطع خفيف أسفل الكلمة */
+    padding-bottom: 5px;
+}
+
+/* ضبط التصميم العام للأزرار الثلاثة ولون الخط */
+.add-btn {
+    border: none;
+    padding: 10px 5px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    color: #ffffff; /* توحيد لون الخط الأبيض ليكون مقروءاً فوق الألوان */
+}
+
+/* 1. تلوين زر الحجم الصغير (ذهبي مائل للأصفر) */
+.btn-small {
+    background-color: #ffca3a;
+    color: #000000; /* الخط أسود هنا فقط لأن الأصفر فاتح جداً */
+}
+.btn-small:hover {
+    background-color: #e5b533;
+}
+
+/* 2. تلوين زر الحجم الوسط (البرتقالي المعتمد للموقع) */
+.btn-medium {
+    background-color: #ff9f1c;
+}
+.btn-medium:hover {
+    background-color: #e68a12;
+}
+
+/* 3. تلوين زر الحجم الكبير (الأحمر الجذاب) */
+.btn-large {
+    background-color: #ff595e;
+}
+.btn-large:hover {
+    background-color: #e64d52;
+}
+
+/* تأثير ارتدادي تفاعلي ممتع عند قيام العميل بالضغط على أي زر */
+.add-btn:active {
+    transform: scale(0.95);
+}
+/* حاوية تصطفت المنتجات داخلها 3 جنب بعض أفقياً */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.menu-item {
+    background-color: #1a1a1a;
+    padding: 20px 15px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* الحفاظ على محاذاة الأزرار بالأسفل دائمًا */
+    gap: 15px;
+    border: 1px solid #222;
+    text-align: center;
+}
+
+/* ضبط حاوية الأزرار لتوزيع المساحة أفقياً بالتساوي */
+.item-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.add-btn {
+    flex: 1;
+    min-width: 70px;
+    border: none;
+    padding: 10px 5px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #ffffff;
+}
+
+/* الهواتف والموبايل: يتحول التصميم تلقائياً لـ صنفين في السطر لسهولة القراءة والضغط */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .item-actions {
+        flex-direction: column; /* الأزرار الثلاثة (صغير-وسط-كبير) ترتب تحت بعضها بالموبايل لكي لا تخرج عن الإطار */
+        gap: 5px;
+    }
+    .add-btn {
+        width: 100%;
+    }
+}
